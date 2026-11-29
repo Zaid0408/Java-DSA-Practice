@@ -17,6 +17,20 @@ public class BinTree {
             this.right=null;
         }
     }
+    static class ListNode{
+        int data;
+        ListNode next;
+        ListNode(){
+            this(0);
+        }
+        ListNode(int data){
+            this.data=data;
+        }
+        ListNode(int data, ListNode next){
+            this.data=data;
+            this.next=next;
+        }
+    }
     static class BinaryTree{
         static int idx=-1;
         static node maketreePre(int nodes[]){// make tree from given preordered list
@@ -597,10 +611,10 @@ Intuition:
 - At a leaf, save a copy of the path.
 - Remove the last node while backtracking.
 */
-    List<List<Integer>> ans=new ArrayList<>();
+    List<List<Integer>> ans1=new ArrayList<>();
     public List<List<Integer>> allRootToLeaf(node root) {
         dfs(root ,new ArrayList<>());
-        return ans;
+        return ans1;
     }
     public void dfs(node root,List<Integer> path)
     {
@@ -609,7 +623,7 @@ Intuition:
         path.add(root.data);
         if(root.left==null && root.right==null)
         {
-            ans.add(new ArrayList<>(path));
+            ans1.add(new ArrayList<>(path));
         }
         else{
             dfs(root.left,path);
@@ -622,13 +636,13 @@ Intuition:
 
     // lc 129 same pattern as above 
 
-    List<Integer> ans1=new ArrayList<>();
+    List<Integer> ans2=new ArrayList<>();
     public int sumNumbers(node root) {
         dfs(root,0);
         int sum=0;
-        for(int i=0;i<ans.size();i++)
+        for(int i=0;i<ans2.size();i++)
         {
-            sum+= ans1.get(i);
+            sum+= ans2.get(i);
         }
         return sum;
     }
@@ -639,7 +653,7 @@ Intuition:
         path= path*10+root.data;
         if(root.left==null && root.right==null)
         {
-            ans1.add(path);
+            ans2.add(path);
         }
         else{
             dfs(root.left,path);
@@ -659,10 +673,10 @@ Intuition:
 - Backtrack after exploring each child.
 - Choose -> Explore -> Undo.
 */
-    List<String> ans2=new ArrayList<>();
+    List<String> ans3=new ArrayList<>();
     public List<String> binaryTreePaths(node root) {
         dfs(root, new StringBuilder());
-        return ans2;
+        return ans3;
     }
     public void dfs(node root, StringBuilder sb)
     {
@@ -673,7 +687,7 @@ Intuition:
         int len = sb.length();// important step to use legth as to help enable backtracking and removal later
         if(root.left==null && root.right ==null){
             sb.append(root.data+"");
-            ans2.add(sb.toString());
+            ans3.add(sb.toString());
         }
         else{
             sb.append(root.data+""+"->");
@@ -1100,21 +1114,21 @@ Intuition:
     long maxi = 0;
 
     // First DFS: calculate total sum of the tree
-    public long dfsTotal(TreeNode root) {
+    public long dfsTotal(node root) {
         if (root == null)
             return 0;
-        return root.val + dfsTotal(root.left) + dfsTotal(root.right);
+        return root.data + dfsTotal(root.left) + dfsTotal(root.right);
     }
 
     // Second DFS: calculate every subtree sum
-    public long dfsMaxProduct(TreeNode root) {
+    public long dfsMaxProduct(node root) {
         if (root == null)
             return 0;
 
         long leftSum = dfsMaxProduct(root.left);
         long rightSum = dfsMaxProduct(root.right);
 
-        long subtreeSum = root.val + leftSum + rightSum;
+        long subtreeSum = root.data + leftSum + rightSum;
         long otherSum = totalSum - subtreeSum;
         long product = subtreeSum * otherSum;
 
@@ -1122,7 +1136,7 @@ Intuition:
         return subtreeSum;
     }
     // leetocode 1339 Maximum Product of Splitted Binary Tree
-    public int maxProduct(TreeNode root) {
+    public int maxProduct(node root) {
         totalSum = dfsTotal(root);
         dfsMaxProduct(root);
         return (int)(maxi % MOD);
@@ -1130,7 +1144,7 @@ Intuition:
 
     // leetcode 1367. Linked List in Binary Tree
     /*
-    Traverse the tree find the node where root.val==head.val once found traverse the tree to find all the remaining elements of the list
+    Traverse the tree find the node where root.data==head.data once found traverse the tree to find all the remaining elements of the list
     NOTE : Important that if head is found at root then all other elements must be found adjacent to root/ must be child then grandchild etc 
     Otherwise the list is not found even if it is present in the tree
     ex : tree is 4,null,1,null,null,null,2 and list is 4,2 then list is not found.
@@ -1149,7 +1163,7 @@ Intuition:
  * If the current values match, move to head.next and one of the two children.
  * Think: "Find a starting point" first, then "follow one continuous downward path."
  */
-    public boolean isSubPath(ListNode head, TreeNode root) {
+    public boolean isSubPath(ListNode head, node root) {
         if(root==null)
             return false;
 
@@ -1158,13 +1172,13 @@ Intuition:
         
         return isSubPath(head,root.left) || isSubPath(head,root.right); // check both left amnd right subtrees
     }
-    public boolean matchList(ListNode head, TreeNode root)
+    public boolean matchList(ListNode head, node root)
     {
         if(head==null)
             return true;
         if(root==null)
             return false;
-        if(head.val!=root.val)
+        if(head.data!=root.data)
             return false; // impo: Only go to the next node if the values are sameand if they are different then list is not found here
         
         head=head.next;
@@ -1180,10 +1194,10 @@ Intuition:
  * Starting the same direction again breaks the ZigZag, so its length effectively resets.
  * Key idea: when the next decision depends on the previous direction, include direction in the state.
  */
-    public int longestZigZag(TreeNode root) {
+    public int longestZigZag(node root) {
         return helperZigZag(root,0,0)-1;
     }
-    public int helperZigZag(TreeNode root, int left, int right)
+    public int helperZigZag(node root, int left, int right)
     {
         if(root==null)
             return Math.max(left,right);
@@ -1201,11 +1215,11 @@ Intuition:
      2. If one or more of the child nodes have camera so parent is monitored
      3. if both children are monitored then parent needs a camera
      */
-    private int ans=0;
-    public int minCameraCover(TreeNode root) {
-         return dfsCamera(root)==-1?ans+1:ans;
+    private int ans4=0;
+    public int minCameraCover(node root) {
+         return dfsCamera(root)==-1?ans4+1:ans4;
     }
-     public int dfsCamera(TreeNode root)
+     public int dfsCamera(node root)
      {
          if(root==null)
              return 0;
@@ -1217,7 +1231,7 @@ Intuition:
  
          if(left==-1 || right==-1) // if either child is not monitored parent needs a camera
          {
-             ans++;
+             ans4++;
              return 1;
          }
          if(left==1 || right==1) // if either child has camera so parent is monitored
@@ -1228,41 +1242,41 @@ Intuition:
      }
     // leetcode 1373 Maximum Sum BST in Binary Tree
     // Recusrisve soln gives error and TLE due to overlapping subproblems
-    int ans=0;
-    public int maxSumBST(TreeNode root) {
-        ans=0;
+    int ans5=0;
+    public int maxSumBST(node root) {
+        ans5=0;
         helper(root);
-        return ans;
+        return ans5;
     }
-    public void helper(TreeNode root)
+    public void helper(node root)
     {
         if(root==null)
             return;
         if(validBST(root,Integer.MIN_VALUE,Integer.MAX_VALUE))
         {
-            ans=Math.max(ans,sumBST(root));
+            ans5=Math.max(ans5,sumBST(root));
         }
         helper(root.left);
         helper(root.right);
     }
-    public boolean validBST(TreeNode root, int low,int high)
+    public boolean validBST(node root, int low,int high)
     {
         if(root==null)
             return true;
-        if(root.val<=low || root.val>=high)
+        if(root.data<=low || root.data>=high)
             return false;
-        return validBST(root.left,low,root.val) && validBST(root.right,root.val,high);
+        return validBST(root.left,low,root.data) && validBST(root.right,root.data,high);
     }
-    public int sumBST(TreeNode root)
+    public int sumBST(node root)
     {
         if(root==null)
             return 0;
         if(root.left == null && root.right== null)
-            return root.val;
+            return root.data;
         int left=sumBST(root.left);
         int right=sumBST(root.right);
 
-        return root.val+left+right;
+        return root.data+left+right;
     }
     public static void main(String[] args) {
         // int nodes[]= {1,2,4,-1,-1,5,-1,-1,3,-1,6,-1,-1};
