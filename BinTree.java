@@ -345,13 +345,13 @@ Intuition:
 */
         // similar approach to calculating height but if diiference is more than 1 directly return -1;
         public boolean isBalanced(node root) {
-        if(root==null || (root.left ==null && root.right==null))
-            return true;
-        
-        if(depthDiff(root)==-1)
-            return false;
+            if(root==null || (root.left ==null && root.right==null))
+                return true;
+            
+            if(depthDiff(root)==-1)
+                return false;
 
-        return true;
+            return true;
         }
         private int depthDiff(node root)
         {
