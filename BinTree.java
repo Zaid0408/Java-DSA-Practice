@@ -421,7 +421,7 @@ Intuition:
             return Math.max(lh,rh)+1;
         }
 
-        // similar to diameter lc 647 - longest univalue path 
+        // similar to diameter lc 687 - longest univalue path 
         int an=0;
         public int longestUnivaluePath(node root) {
             if(root==null)
