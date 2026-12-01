@@ -1,6 +1,10 @@
 import java.util.Queue;
 import java.util.Stack;
+
+import javax.swing.tree.TreeNode;
+
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
@@ -70,6 +74,7 @@ public class BinTree {
             System.out.print(root.data+" ,");
             InOrder(root.right);
         }
+        // leetcode 102. Binary Tree Level Order Traversal
         void levelOrder(node root){ // Iterative approach
             /*
              * Remember that level order traversal is a breadth first search technique.
@@ -105,9 +110,10 @@ public class BinTree {
             }
             
         }
+        // leetcode 102. Binary Tree Level Order Traversal (dfs)
         public void traverse(node root,List<List<Integer>> ans, int level) // level=0 initially
         { // Level order traversal store result in ans arraylist.
-            // bfs traversal recursion approach
+            // dfs traversal recursion approach
             if(root==null)
                 return;
             if(ans.size()==level){
@@ -120,6 +126,20 @@ public class BinTree {
             }
             traverse(root.left,ans,level+1);
             traverse(root.right,ans,level+1);
+        }
+        // leetcode 103. Binary Tree Zigzag Level Order Traversal
+        // same logic as level order traversal(dfs here) just reverse the alternate rows in the list.
+        public List<List<Integer>> zigzagLevelOrder(node root) {
+            List<List<Integer>> ans=new ArrayList<>();
+            traverse(root,ans,0);
+            for(int i=0;i<ans.size();i++)
+            {
+                if(i%2==1)
+                {
+                    Collections.reverse(ans.get(i));
+                }
+            }
+            return ans;
         }
         public void dfs(node root) {
             // dfs traversal on tree iterative
