@@ -2,6 +2,8 @@ import java.util.Queue;
 import java.util.Stack;
 import java.util.TreeMap;
 
+import javax.swing.tree.node;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -159,6 +161,31 @@ public class BinTree {
             }
         }
         return ans;
+    }
+    // leetcode 199 . Rightside view of the binary tree 
+    // Given the root of a binary tree, imagine yourself standing on the right side of it, 
+    // return the values of the nodes you can see ordered from top to bottom.
+    public List<Integer> rightSideView(node root) {
+        List<Integer> ans=new ArrayList<>();
+        rightSideTraversal(root,0,ans);
+        return ans;
+    }
+    public void rightSideTraversal(node root,int level,List<Integer> ans)
+    {
+        if(root==null)
+            return;
+        if(ans.size()==level)
+        {
+            ans.add(root.data);
+        }
+
+        rightSideTraversal(root.right,level+1,ans); 
+        // this is the main difference between level order traversal and right side traveral
+        // level order claculates root.left first and then root.right
+        // this does the opposite by doing the opposite when ans.size()==level the rightost element comes first
+        // in this level order traversla we check from right side instead of left
+        rightSideTraversal(root.left,level+1,ans);
+
     }
 
     public void dfs(node root) {
