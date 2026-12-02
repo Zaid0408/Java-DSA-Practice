@@ -74,6 +74,11 @@ public class BinTree {
             System.out.print(root.data+" ,");
             InOrder(root.right);
         }
+        /**
+         * Given the root of a binary tree, return the values of its nodes level by level.
+         * Visit nodes from left to right within each level, starting at the root.
+         * Return the levels as a list of lists; an empty tree produces an empty result.
+         */
         // leetcode 102. Binary Tree Level Order Traversal
         void levelOrder(node root){ // Iterative approach
             /*
@@ -127,6 +132,11 @@ public class BinTree {
             traverse(root.left,ans,level+1);
             traverse(root.right,ans,level+1);
         }
+        /**
+         * Return the binary tree's node values one level at a time.
+         * Alternate the direction at each level: left-to-right, then right-to-left.
+         * The first level, containing the root, is read from left to right.
+         */
         // leetcode 103. Binary Tree Zigzag Level Order Traversal
         // same logic as level order traversal(dfs here) just reverse the alternate rows in the list.
         public List<List<Integer>> zigzagLevelOrder(node root) {
@@ -424,6 +434,11 @@ These short comments are usually enough to reconstruct the full solution during 
 
 */
 
+        /**
+         * Determine whether a binary tree is height-balanced.
+         * For every node, the heights of its left and right subtrees may differ by at most one.
+         * This condition must hold throughout the entire tree.
+         */
         // leetcode 110 balanced binary tree
         /*
 Intuition:
@@ -474,6 +489,11 @@ Intuition:
         // Intuition: Calulate the height and diameter at the same time instead of looping again and again
         // same formula as above for height and diameter
         // lc 543 diameter of binary tree
+        /**
+         * Find the diameter of a binary tree: the length of the longest path between any two nodes.
+         * The path may pass through the root or lie entirely within one of its subtrees.
+         * Length is measured in edges, not nodes.
+         */
         /*
 Intuition:
 - Diameter through a node = leftHeight + rightHeight.
@@ -497,6 +517,11 @@ Intuition:
         }
 
         // similar to diameter lc 687 - longest univalue path 
+        /**
+         * Find the longest path in which every node has the same value.
+         * The path may pass through any node and can extend into both of its subtrees.
+         * Return its length in edges; the path may also contain just one node.
+         */
         int an=0;
         public int longestUnivaluePath(node root) {
             if(root==null)
@@ -517,6 +542,11 @@ Intuition:
                 return Math.max(lh,rh)+1;
             return 0;
         }
+        /**
+         * Find the maximum sum of node values along any non-empty path in the tree.
+         * A path follows parent-child connections and may start and end at any nodes.
+         * It may pass through a node and continue into both its left and right subtrees.
+         */
         // lc 124 binary tree maximum path sum
         /*
 Intuition:
@@ -616,6 +646,11 @@ Intuition:
         
     }
 
+    /**
+     * Find the maximum width among all levels of a binary tree.
+     * Width includes the gaps between the leftmost and rightmost non-null nodes,
+     * as if the tree were a complete binary tree.
+     */
     // lc 662 maximum width of binary tree
     /*
 Intuition:
@@ -665,6 +700,11 @@ Intuition:
         
     }
 
+    /**
+     * Find the lowest common ancestor of two given nodes in a binary tree.
+     * The LCA is the deepest node that has both nodes as descendants,
+     * with a node considered a descendant of itself.
+     */
     // lc 236 lowest common ancestor of a binary tree
     public node lowestCommonAncestor(node root, node p, node q) {
         if(root==null || root==p || root==q)
@@ -709,6 +749,11 @@ Intuition:
 //Choose → Explore → Undo similar to recursion
     }
 
+    /**
+     * Each root-to-leaf path represents a number formed by concatenating its node values.
+     * Return the sum of all numbers represented by these paths.
+     * A leaf is a node with no children.
+     */
     // lc 129 same pattern as above 
 
     List<Integer> ans2=new ArrayList<>();
@@ -739,6 +784,11 @@ Intuition:
 
     }
 
+    /**
+     * Return every root-to-leaf path in the binary tree as a string.
+     * Represent each path by joining its node values with "->".
+     * A leaf is a node with no children.
+     */
     // lc 257 Binary tree paths 
     // same pattern as above 
     /*
@@ -772,6 +822,11 @@ Intuition:
         sb.setLength(len);
     }
 
+    /**
+     * Find the level of a binary tree whose node values have the greatest sum.
+     * Levels are numbered starting at 1 for the root.
+     * If multiple levels tie, return the smallest level number.
+     */
     // lc 1161 
 
     public int maxLevelSum(node root) {
@@ -828,6 +883,11 @@ Intuition:
     // turned a Binary Tree into an Undirected Graph, this method is incredible and extremely useful.
     // this loigic is used here 
 
+    /**
+     * Given a target node and an integer k, return the values of all nodes
+     * whose shortest path from the target contains exactly k edges.
+     * The path may travel through parents as well as children.
+     */
     // leetcode 863 All nodes distance k in binary tree
 
     /*
@@ -1035,6 +1095,11 @@ Intuition:
         return sex;
     }
 
+    /**
+     * Convert an ascending sorted integer array into a height-balanced binary search tree.
+     * The tree must preserve the array's order according to the BST property.
+     * A height-balanced tree has subtree heights differing by at most one at every node.
+     */
     // leetcode 108  Convert Sorted Array to Binary Search Tree
 
     public node sortedArrayToBST(int[] nums) {
@@ -1054,6 +1119,11 @@ Intuition:
         return null;
     }
 
+    /**
+     * Reconstruct a binary tree from its preorder and inorder traversal arrays.
+     * Assume all values are unique, so each value identifies one node's position.
+     * Return the root of the reconstructed tree.
+     */
     // Leetcode 105 Construct Binary Tree from Preorder and Inorder Traversal
     /*
 Intuition:
@@ -1086,6 +1156,11 @@ Intuition:
         return root;
     }
 
+    /**
+     * Reconstruct a binary tree from its inorder and postorder traversal arrays.
+     * Assume all values are unique, so each value identifies one node's position.
+     * Return the root of the reconstructed tree.
+     */
     /* Leetcode 106 Construct Binary Tree from Inorder and Postorder Traversal
 Intuition:
 - Postorder always gives the root last.
@@ -1118,6 +1193,11 @@ Intuition:
         return node;
     }
 
+    /**
+     * Design operations to serialize a binary tree into a string and deserialize it back.
+     * Serialization must preserve the tree structure, including missing children.
+     * Deserializing the produced string should reconstruct the original tree.
+     */
     // Leetcode 297 Serialize and Deserialize Binary Tree
     public class Codec {
 
@@ -1210,6 +1290,11 @@ Intuition:
         maxi = Math.max(maxi, product);
         return subtreeSum;
     }
+    /**
+     * Remove one edge from a binary tree, splitting it into two subtrees.
+     * Compute the product of the sums of those subtrees and return the maximum possible product.
+     * Return the result modulo 1,000,000,007.
+     */
     // leetocode 1339 Maximum Product of Splitted Binary Tree
     public int maxProduct(node root) {
         totalSum = dfsTotal(root);
@@ -1259,6 +1344,11 @@ Intuition:
         head=head.next;
         return matchList(head,root.left) || matchList(head,root.right); 
     }
+    /**
+     * Find the longest path in the tree where each move alternates between left and right.
+     * The path may start at any node and does not need to end at a leaf.
+     * Return its length in edges.
+     */
     // leetcode 1372. Longest ZigZag Path in a Binary Tree
     /*
  * Longest ZigZag Path - Intuition:
@@ -1282,6 +1372,11 @@ Intuition:
         return Math.max(leftLen,rightLen);
     }
 
+        /**
+     * Place the fewest cameras needed to monitor every node in a binary tree.
+     * A camera at a node monitors that node, its parent, and its immediate children.
+     * Return the minimum number of cameras required.
+     */
         /**
      leetcode 968. Binary Tree Cameras
      Greedy Soln 
@@ -1315,6 +1410,11 @@ Intuition:
          return -1;
  
      }
+    /**
+     * Find the maximum sum of all nodes in any subtree that is also a valid BST.
+     * The chosen subtree must satisfy the BST ordering property at every node.
+     * If every non-empty subtree has a negative sum, the empty subtree may be chosen with sum zero.
+     */
     // leetcode 1373 Maximum Sum BST in Binary Tree
     // Recusrisve soln gives error and TLE due to overlapping subproblems
     int ans5=0;
