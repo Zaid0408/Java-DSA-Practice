@@ -1,7 +1,6 @@
 import java.util.Queue;
 import java.util.Stack;
-
-import javax.swing.tree.TreeNode;
+import java.util.TreeMap;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -9,6 +8,7 @@ import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import java.util.PriorityQueue;
 
 public class BinTree {
     static class node{
@@ -138,6 +138,61 @@ public class BinTree {
                 {
                     Collections.reverse(ans.get(i));
                 }
+            }
+            return ans;
+        }
+        // Tough question: Leetcode 987. Vertical Order Traversal of a Binary Tree
+        class Pair{
+            node node;
+            int row,col;
+            public Pair(node node,int row,int col)
+            {
+                this.node=node;this.row=row;this.col=col;
+            }
+        }
+        /**
+         * Return the tree's values grouped by vertical columns, from the leftmost column to the rightmost.
+         * Within each column, order nodes from top to bottom; when nodes share the same row and column,
+         * list their values in ascending order.
+         */
+        /**
+         * BFS visits each node while carrying its row and column, assigning children positions
+         * (row + 1, col - 1) and (row + 1, col + 1). The outer TreeMap sorts columns left to right,
+         * and each inner TreeMap sorts rows top to bottom. A PriorityQueue sorts values that land
+         * at the exact same row and column, as required by the problem. Reading these maps in order
+         * builds the result without needing a separate global sort.
+         */
+        public List<List<Integer>> verticalTraversal(node root) {
+            List<List<Integer>> ans=new ArrayList<>();
+            Queue<Pair> q=new LinkedList<>();
+            TreeMap<Integer, TreeMap<Integer, PriorityQueue<Integer>>> map = new TreeMap<>();
+            q.add(new Pair(root,0,0));
+            int r=0,c=0;
+            while(!q.isEmpty())
+            {
+                Pair p=q.poll();
+                node node=p.node;
+                r=p.row;c=p.col;
+
+                map.putIfAbsent(c, new TreeMap<>());
+                map.get(c).putIfAbsent(r, new PriorityQueue<>());
+                map.get(c).get(r).add(node.data);
+
+                if (node.left != null) {
+                    q.add(new Pair(node.left, r + 1, c - 1));
+                }
+                if (node.right != null) {
+                    q.add(new Pair(node.right, r + 1, c + 1));
+                }
+            }
+            for (TreeMap<Integer, PriorityQueue<Integer>> rows : map.values()) {
+                List<Integer> colList = new ArrayList<>();
+                for (PriorityQueue<Integer> pq : rows.values()) {
+                    while (!pq.isEmpty()) {
+                        colList.add(pq.poll());
+                    }
+                }
+                ans.add(colList);
             }
             return ans;
         }
