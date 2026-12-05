@@ -2,8 +2,6 @@ import java.util.Queue;
 import java.util.Stack;
 import java.util.TreeMap;
 
-import javax.swing.tree.node;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -702,6 +700,29 @@ Intuition:
         return new Info(ht,diam);
     }
 
+     // Leetcode 114 Flatten Binary Tree to Linked List
+    // Preorder traversal bit we start to build the llist from the rightmost side of the tree 
+    /*
+Intuition:
+- Final tree should follow preorder (Root -> Left -> Right).
+- Build the answer backwards using reverse preorder (Right -> Left -> Root).
+- 'helper' always points to the already flattened list.
+- Flatten right first, then left, so when processing root, its next node is already known.
+- Connect root.right = helper, root.left = null, then move helper = root.
+*/
+    private node helper=null;
+    public void flatten(node root) {
+        if(root==null)
+            return;
+        
+        flatten(root.right);
+        flatten(root.left);
+        root.right=helper;
+        root.left=null;
+        helper=root;
+    }
+
+
     // PATTERN 4: Lowest common ancestor and node-to-node paths
 
     public static node lowestCommonAncestorWithPaths(node root, node p, node q) {
@@ -1153,7 +1174,7 @@ Intuition:
     }
 
     // PATTERN 8: Complete-tree counting shortcut
-
+    // leetcode 222. Count Complete Tree Nodes
     public int countNodes(node root) { // to use O(log N) soln
     // for complete binary tree , number of nodes 2*height-1 remember property
     // binary tree is guranteed to be complete
