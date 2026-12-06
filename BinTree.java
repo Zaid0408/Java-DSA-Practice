@@ -88,6 +88,7 @@ public class BinTree {
      */
     // leetcode 102. Binary Tree Level Order Traversal
     void levelOrder(node root){ // Iterative approach
+        List<Integer> res=new ArrayList<>(); // how a single list is storing the levl order traversal.
         /*
          * Remember that level order traversal is a breadth first search technique.
          * check leetcode question level order for better approach
@@ -111,6 +112,7 @@ public class BinTree {
                 }
             }
             else{
+                res.add(curr.data);
                 System.out.print(curr.data+" ,");
                 if(curr.left!=null){
                     q.add(curr.left);
@@ -331,9 +333,16 @@ Intuition:
     }
 
     /**
+     * You are given the root of a binary tree containing digits from 0 to 9 only.
      * Each root-to-leaf path represents a number formed by concatenating its node values.
      * Return the sum of all numbers represented by these paths.
      * A leaf is a node with no children.
+     * Example is we have 
+     *        1
+     *     2    3
+     *  4     5     6
+     * Then paths are 1->2->4 1->3->5 and 1->3->6 so numbers are 124+135+136=395 which is the answer
+     * NOT BE CONFUSED WITH ADDING ALL VALUES OF EACH NODE IN A TREE.
      */
     // lc 129 same pattern as above
 

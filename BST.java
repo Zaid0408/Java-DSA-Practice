@@ -1,5 +1,7 @@
 import java.util.*;
 
+import javax.swing.tree.TreeNode;
+
 public class BST {
     static class Node{
         int data;
@@ -218,6 +220,28 @@ public class BST {
         oa.add(root.data);
         kthSmall(root.right,oa);
         
+    }
+    // leetcode 783. Minimum Distance Between BST Nodes
+    // exact same to same code for leetcode 530 as well
+
+    public void inorder(List<Integer> ls,Node root)
+    {
+        if (root==null)
+            return;
+        inorder(ls,root.left);
+        ls.add(root.data);
+        inorder(ls,root.right);
+    }
+    public int minDiffInBST(Node root) {
+        List<Integer> ls=new ArrayList<>();
+        inorder(ls,root);
+        int ans=Integer.MAX_VALUE;
+        for(int i=1;i<ls.size();i++)
+        {
+            int temp=Math.abs(ls.get(i)-ls.get(i-1));
+            ans=Math.min(ans,temp);
+        }
+        return ans;
     }
 
     // leetcode 98 Validate Binary Search Tree
